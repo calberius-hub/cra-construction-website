@@ -94,7 +94,7 @@
 .nav-mobile-menu a{display:block;padding:16px 0;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--line)}
 .nav-mobile-menu a.mob-cta{margin-top:16px;text-align:center;background:var(--navy);color:var(--white);padding:14px;border-bottom:none;letter-spacing:.14em}
 @media(max-width:900px){.projects-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}.nav-cta{display:none}.nav-hamburger{display:flex}}
-    @media(max-width:600px){.projects-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){.projects-grid{grid-template-columns:1fr}.tab{flex:1 1 0;padding:14px 4px;font-size:9.5px;letter-spacing:.06em;text-align:center;display:flex;align-items:center;justify-content:center}}
   
     /* admin link */
     .nav-admin{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(25,22,18,.18);border-radius:50%;color:#6b6560;transition:color .2s,border-color .2s}
@@ -140,29 +140,31 @@
 </div>
 
 <div class="tabs">
-  <div class="tab active" onclick="filter('all')">All Projects</div>
-  <div class="tab" onclick="filter('current')">Under Construction</div>
-  <div class="tab" onclick="filter('completed')">Completed</div>
+  <div class="tab active" data-filter="all" onclick="filter('all')">All Projects</div>
+  <div class="tab" data-filter="sale" onclick="filter('sale')">For Sale</div>
+  <div class="tab" data-filter="current" onclick="filter('current')">Under Construction</div>
+  <div class="tab" data-filter="completed" onclick="filter('completed')">Completed</div>
 </div>
 
 <section class="projects-section">
   <div class="projects-inner">
     <div class="projects-grid" id="grid">
 
-      <!-- CURRENT -->
-      <a class="project-card" href="24-daventry-dr.html" data-status="current">
+      <!-- FOR SALE -->
+      <a class="project-card" href="24-daventry-dr.html" data-status="sale completed">
         <div class="card-photo">
           <img src="../photos/projects/24-daventry-dr/dv24-02-thumb.jpg" alt="24 Daventry Drive — Kitchen island and range wall" loading="lazy"/>
-          <div class="card-status current">Under Construction</div>
+          <div class="card-status current">For Sale</div>
         </div>
         <div class="card-body">
           <div class="card-address">24 Daventry Drive · Little Rock, AR 72223</div>
           <div class="card-title">New Construction</div>
-          <div class="card-desc">Interior finishes going in. See the kitchen, primary bath and laundry.</div>
+          <div class="card-desc">Complete and for sale. 5 bedrooms, 4.5 baths, 4,490 sq ft.</div>
           <span class="card-link">View Project <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
         </div>
       </a>
 
+      <!-- CURRENT -->
       <a class="project-card" href="234-daventry-ct.html" data-status="current">
         <div class="card-photo">
           <img src="../photos/projects/234-daventry-ct/rendering-thumb.jpg" alt="234 Daventry Court rendering" loading="lazy"/>
@@ -357,16 +359,20 @@
 
 <script>
 function filter(status) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  event.target.classList.add('active');
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.filter === status));
   document.querySelectorAll('.project-card').forEach(card => {
-    if (status === 'all' || card.dataset.status === status) {
+    if (status === 'all' || card.dataset.status.split(' ').includes(status)) {
       card.style.display = 'block';
     } else {
       card.style.display = 'none';
     }
   });
 }
+/* The homepage links here with ?filter=current or ?filter=completed. */
+(function () {
+  var f = new URLSearchParams(location.search).get('filter');
+  if (['sale', 'current', 'completed'].indexOf(f) > -1) filter(f);
+})();
 </script>
 <script>(function(){var btn=document.getElementById("navHamburger"),menu=document.getElementById("navMobileMenu");if(!btn||!menu)return;btn.addEventListener("click",function(){var open=menu.classList.toggle("open");btn.classList.toggle("open",open);});menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("open");btn.classList.remove("open");});});})();</script>
 <script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()});</script>
